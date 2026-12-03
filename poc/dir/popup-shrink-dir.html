@@ -8,6 +8,13 @@
   const st = document.getElementById("s");
   document.getElementById("o").textContent = location.origin;
   const TARGET = "https" + "://www" + ".google.com";
+  function center() {
+    let cx = screen.availWidth/2, cy = screen.availHeight/2;
+    try { if (window.opener && !window.opener.closed) { cx = opener.screenX + opener.outerWidth/2; cy = opener.screenY + opener.outerHeight/2; } } catch(e){}
+    window.resizeTo(443,642);
+    window.moveTo(Math.max(0,Math.round(cx-221)), Math.max(0,Math.round(cy-321)));
+  }
+  center();
   document.getElementById("go").addEventListener("click", async () => {
     st.textContent = "dir picker...";
     console.log("[pop] navigate opener to Google, then dir picker");
