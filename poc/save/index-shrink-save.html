@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Save picker shrink test</title></head>
+<body>
+<p>Click anywhere to open the popup. In the popup, click the button.</p>
+<p>Expected: opener goes to google.com, save dialog opens over it, popup shrinks to 100x100.</p>
+<script>
+  document.addEventListener("click", () => {
+    console.log("[idx] opening popup-shrink-save");
+    window.open("popup-shrink-save.html", "pop", "width=800,height=600");
+  });
+</script>
+</body>
+</html>

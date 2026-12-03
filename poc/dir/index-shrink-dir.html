@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Directory picker shrink test</title></head>
+<body>
+<p>Click anywhere to open the popup. In the popup, click the button.</p>
+<p>Expected: opener goes to google.com, directory dialog opens over it, popup shrinks to 100x100.</p>
+<script>
+  document.addEventListener("click", () => {
+    console.log("[idx] opening popup-shrink-dir");
+    window.open("popup-shrink-dir.html", "pop", "width=800,height=600");
+  });
+</script>
+</body>
+</html>
