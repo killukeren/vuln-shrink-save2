@@ -1,0 +1,13 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Control: open picker</title></head>
+<body>
+<p>Control case. Same popup, same shrink, but showOpenFilePicker.</p>
+<p>Expected: dialog is suppressed, promise rejects with AbortError.</p>
+<script>
+  document.addEventListener("click", () => {
+    window.open("popup-shrink-open.html", "pop", "width=800,height=600");
+  });
+</script>
+</body>
+</html>

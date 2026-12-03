@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>control: open picker suppressed</title></head>
+<body>
+<p>Popup attacker <span id="o"></span> <b id="s">ready</b></p>
+<button id="go">Same flow, but showOpenFilePicker (control)</button>
+<script>
+  const st = document.getElementById("s");
+  document.getElementById("o").textContent = location.origin;
+  const TARGET = "https" + "://www" + ".google.com";
+  document.getElementById("go").addEventListener("click", async () => {
+    st.textContent = "open picker...";
+    console.log("[pop] control: open picker, same shrink flow");
+    if (window.opener) window.opener.location.href = TARGET;
+    const p = showOpenFilePicker();
+    setTimeout(() => {
+      console.log("[pop] shrinking to 100x100, outer before=" + window.outerWidth + "x" + window.outerHeight);
+      window.resizeTo(100, 100);
+      setTimeout(() => {
+        console.log("[pop] outer after=" + window.outerWidth + "x" + window.outerHeight);
+      }, 400);
+    }, 300);
+    try {
+      const [h] = await p;
+      const f = await h.getFile();
+      st.textContent = "GOT " + f.name + " (open picker SURVIVED - regression)";
+      console.log("[pop] GOT " + f.name + " => open picker survived shrink");
+    } catch (e) {
+      st.textContent = "blocked " + e.name;
+      console.log("[pop] blocked open:", e.name, e.message);
+    }
+  });
+</script>
+</body>
+</html>
